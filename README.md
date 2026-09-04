@@ -30,6 +30,7 @@ DeepSeek Harness (DSH) 的 **Galgame 生成器**：提供一份剧本文档 + �
 | 背景图片 | `img_bg/`（如 `img_bg/classroom.png`） |
 | 背景音乐 | `audio/`（如 `audio/bgm.mp3`） |
 | 开局/结束动画、CG 插图 | `img_cg/`（如 `img_cg/opening.gif`、`img_cg/cg1.gif`、`img_cg/ending.mp4`） |
+| 开始界面素材（标题背景/标题音乐） | `img_ui/`（可选，如 `img_ui/title.png`） |
 
 剧本示例：
 
@@ -43,6 +44,12 @@ DeepSeek Harness (DSH) 的 **Galgame 生成器**：提供一份剧本文档 + �
 ## 背景
 教室: img_bg/classroom.png
 天台: img_bg/rooftop.png
+
+## 开始界面          ← 可选：自定义标题页（不写则用默认样式）
+背景: img_ui/title.png
+音乐: audio/title.mp3
+布局: 立绘
+人物: 小美 @ 右, 小明 @ 左
 
 ## 剧本
 [bg 教室]
@@ -107,6 +114,7 @@ pnpm pack
 | `名字: 台词` | 角色台词（自动显示该角色立绘） |
 | `（旁白）` 或纯文本行 | 旁白（立绘全部淡出） |
 | `[bg 背景名]` | 切换背景 |
+| `## 开始界面`（可选区） | 自定义标题页：`背景: img_ui/title.png`、`音乐: …`、`布局: 立绘|头像`、`显示人物: 是|否`、`人物: 小美 @ 右`（不写=默认样式） |
 | `[show 名字 @ left/center/right]` / `[hide 名字]` | 显式显示/隐藏并锁定立绘 |
 | `[bgm 文件.mp3]` / `[bgm off]` / `[bgm 文件.mp3 0.5]` | 音乐播放/停止/音量 |
 | `[变量 名字 = 值]` / `[变量 名字 + 1]` | 变量赋值/增减 |

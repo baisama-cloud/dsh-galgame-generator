@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.0] - 2026-08-19
+
+Fourth release — customizable title screen (开始界面) with a dedicated `img_ui/` asset directory:
+
+- **New asset convention `img_ui/`** — title-screen art (title background, title music). The
+  asset scanner now whitelists it, and standalone-HTML embedding includes it, so title art
+  ships inside the `.galgame.html` like every other asset.
+- **New optional `## 开始界面` section** in the script format: configure the game's start
+  screen (title page) layout directly from the markdown:
+  - `背景: img_ui/title.png` — title background image;
+  - `音乐: audio/title.mp3` — title music (auto-stops when the game starts);
+  - `显示人物: 是|否` — whether to show characters on the title page;
+  - `布局: 立绘|头像` — characters as full standing figures positioned at the sides
+    (`@ 左|中|右`) or as a row of avatar circles (default);
+  - `人物: 小美 @ 右, 小明·开心 @ 左` — which characters appear (also `人物: 全部`),
+    per-character position and expression variant.
+- **Defaults preserved**: scripts without the section (or with fields omitted) keep exactly
+  the current title look — gradient background, all characters as avatars, title/intro/buttons
+  centered — so existing scripts and generated games are unaffected.
+- Player + exported standalone HTML both honor the section; format documented in
+  `docs/剧本格式.md` (「开始界面设计」).
+
 ## [0.3.0] - 2026-08-18
 
 Third release — Galgame generation mode:

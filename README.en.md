@@ -11,6 +11,7 @@ A Galgame (visual novel) generator for DeepSeek Harness (DSH). Give it a script 
 - **Animations & CG**: `[op]` opening, `[ed]` ending, `[cg]` CG illustration animations (`img_cg/`, gif / svg / mp4 / webm / avi)
 - **Configurable save slots**: `[存档 N]` sets the count (1–20, default 9); progress, sprites, expressions, background, BGM and variables are saved
 - **Player**: typewriter, auto/skip, backlog, endings; also exports a self-contained `<title>.galgame.html` that runs by double-click
+- **Custom title screen**: optional `## 开始界面` section in the script (bg/music/show-characters/layout `sprite` or `avatar`); leaving it out keeps the default title look
 - **Model tools**: `galgame_scan` (scan assets) and `galgame_build` (parse & build)
 
 ## Asset convention (workspace root)
@@ -21,6 +22,8 @@ A Galgame (visual novel) generator for DeepSeek Harness (DSH). Give it a script 
 | Character sprites | `img_human/` |
 | Background images | `img_bg/` |
 | BGM audio | `audio/` |
+| Opening/ending/CG animation | `img_cg/` |
+| Title-screen art (title bg / title music) | `img_ui/` (optional, e.g. `img_ui/title.png`) |
 
 See `README.zh.md` for the script format quick reference and installation steps.
 
