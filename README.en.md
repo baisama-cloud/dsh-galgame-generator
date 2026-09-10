@@ -1,6 +1,6 @@
 # dsh-galgame-generator
 
-**Version: 0.4.0**
+**Version: 0.4.1**
 
 A Galgame (visual novel) generator for DeepSeek Harness (DSH). Give it a script document plus character/background/BGM assets and it builds a playable visual-novel web page.
 
@@ -38,7 +38,7 @@ After install and a page refresh, the plugin also registers a **「Galgame 生�
 ```bash
 pnpm pack
 # copy dsh-galgame-generator-*.tgz into your web profile, e.g. under ~/.dsh/profiles/web:
-#   pnpm add ../path/to/dsh-galgame-generator-0.4.0.tgz
+#   pnpm add ../path/to/dsh-galgame-generator-0.4.1.tgz
 # then restart `dsh web`.
 ```
 

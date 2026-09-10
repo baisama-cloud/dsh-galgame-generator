@@ -1,6 +1,6 @@
 # dsh-galgame-generator
 
-**版本：0.4.0**
+**版本：0.4.1**
 
 DeepSeek Harness (DSH) 的 **Galgame 生成器**：提供一份剧本文档 + 立绘/背景/音乐素材，即可生成一个可玩的视觉小说（Galgame）网页。
 新增一个GalGame生成模式，在这个模式的工作区下提供一份剧本文档 + 立绘/CG/背景/音乐素材等，即可生成Galgame网页。
@@ -87,7 +87,7 @@ node scripts/check.mjs   # 语法 + manifest + bundle 契约自检
 ```bash
 pnpm pack
 # 把 dsh-galgame-generator-*.tgz 复制到 web profile 并添加依赖：
-#   例如在 ~/.dsh/profiles/web 下：pnpm add ../path/to/dsh-galgame-generator-0.4.0.tgz
+#   例如在 ~/.dsh/profiles/web 下：pnpm add ../path/to/dsh-galgame-generator-0.4.1.tgz
 # 然后重启 `dsh web`。
 ```
 

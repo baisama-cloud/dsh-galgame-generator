@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.4.1] - 2026-08-19
+
+Fix — the plugin never activated, so "Galgame 生成模式" was missing and no game could be built:
+
+- **Declare the cordis services `apply()` reads.** The host half declared only
+  `inject = ['tools']` while reading `ctx.get('fs')` and `ctx.get('webServer')`.
+  cordis only hands out an implementation whose providing fiber is already active, so
+  those reads returned `undefined` and `apply()` returned early — silently registering
+  **no model tools, no HTTP routes, and no agent preset**. `inject` is now
+  `['tools', 'fs', 'webServer']`, so cordis waits for those services before calling
+  `apply()`.
+- **Warn instead of failing silently** when a required service is unavailable, so
+  "the plugin looks uninstalled" can never again be a silent condition.
+- Net effect: `galgame_scan` / `galgame_build` are registered, the player routes
+  (`/galgame/api/load`, `/galgame/assets/*`) are served, and the 「Galgame 生成模式」
+  agent preset is installed on first load.
+
 ## [0.4.0] - 2026-08-19
 
 Fourth release — customizable title screen (开始界面) with a dedicated `img_ui/` asset directory:
